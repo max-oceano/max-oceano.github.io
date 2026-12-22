@@ -118,7 +118,58 @@
 .vox .tl{top:0;left:0}.vox .br{bottom:0;right:0}
 .under{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
 @media(max-width:900px){.projet .wrap{grid-template-columns:minmax(0,1fr)}}
+.about{padding:clamp(70px,9vw,120px) 0 clamp(50px,6vw,80px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about .wrap.full{display:block}
+.about .me{max-width:300px;aspect-ratio:4/5;margin-top:38px}
+@media(max-width:900px){.about .me{max-width:240px;margin-top:26px}}
+.about h2{max-width:16ch}
+.about h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc)}
+.about p{color:#c3d3e0;max-width:58ch;font-size:clamp(16px,1.25vw,18px);line-height:1.65}
+.about p+p{margin-top:16px}
+.about .obj{font-weight:500;color:var(--foam)}
+@media(max-width:900px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.chain{list-style:none;counter-reset:ch;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:0;margin:clamp(50px,6vw,80px) 0 0;padding:0}
+.chain li{counter-increment:ch;position:relative;padding:34px 18px 0 0}
+.chain li::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:var(--line2)}
+.chain li::after{content:counter(ch,decimal-leading-zero);position:absolute;left:0;top:-4px;width:24px;height:24px;display:grid;place-items:center;font:500 11px var(--mono);color:var(--mist);background:#08111d;border:1px solid var(--line2)}
+.chain b{display:block;font-weight:500;font-size:16px;color:var(--foam);margin-bottom:8px}
+.chain span{display:block;font:13px/1.6 var(--mono);color:var(--mist)}
+.chain{position:relative}
+.chain canvas{width:36px;height:36px;image-rendering:pixelated;display:block;margin:2px 0 16px;filter:drop-shadow(0 0 8px rgba(200,242,90,.3))}
+.chain em{display:block;font:italic 400 16px/1.35 var(--serif);color:var(--acc);margin:-2px 0 12px;opacity:.9}
+.chain .pulse{position:absolute;top:6px;left:0;width:5px;height:5px;background:var(--acc);box-shadow:0 0 10px var(--acc);z-index:2;animation:chainx 7s linear infinite}
+@keyframes chainx{0%{left:0;opacity:0}6%{opacity:1}92%{opacity:1}100%{left:calc(100% - 140px);opacity:0}}
+@media(max-width:900px){.chain .pulse{left:9px;top:0;animation:chainy 7s linear infinite}@keyframes chainy{0%{top:0;opacity:0}6%{opacity:1}92%{opacity:1}100%{top:calc(100% - 24px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){.chain .pulse{display:none}}
+.chain .end{padding-right:0}
+.chain .end::before{right:auto;width:14px}
+.chain .end::after{content:"";background:var(--acc);border-color:var(--acc);box-shadow:0 0 12px rgba(200,242,90,.45);left:18px}
+.chain .end b{color:var(--acc);padding-left:18px;white-space:nowrap}
+@media(max-width:900px){.chain{grid-template-columns:minmax(0,1fr)}.chain li{padding:0 0 22px 40px}.chain li::before{left:11px;right:auto;top:0;bottom:0;width:1px;height:auto}.chain li::after{top:0}.chain .end::before{display:none}.chain .end::after{left:0}.chain .end b{padding-left:0;line-height:24px}}
+
 </style>
+<section class="sec about" id="profil" data-depth="10">
+<div class="wrap">
+<div class="rv"><h2>Comprendre l'océan <em>par la mesure.</em></h2>
+<figure class="slot me" data-hover><img src="assets/img/maxence-antedon.jpg" alt="Maxence Lefour à la passerelle du navire océanographique Antédon II" loading="lazy"></figure></div>
+<div class="rv">
+<p>Étudiant en Master Sciences de la Mer à Marseille, en océanographie physique et biogéochimique, je m'appuie sur un premier master en analyse de données web et sur une expérience professionnelle dans le traitement de données, que je mets désormais au service de l'océanographie. L'océanographie me passionne comme science appliquée au terrain : portée par les avancées technologiques, elle se construit à la croisée de la physique, de la chimie, de la biologie et de la géologie.</p>
+<p>Je m'intéresse plus spécifiquement à l'ensemble de la chaîne d'observation : préparer et déployer un instrument, acquérir les données, puis les traiter et les cartographier pour en tirer des informations pertinentes et activables.</p>
+<p><b class="obj">Mon objectif :</b> travailler en ingénierie océanographique, avec une composante terrain.</p>
+<p>En parallèle du master, je développe ces compétences à travers différents projets personnels.</p>
+</div>
+</div>
+<div class="wrap full"><ol class="chain rv"><i class="pulse" aria-hidden="true"></i>
+<li data-hover><canvas data-i="auv" aria-hidden="true"></canvas><b>Instrumentation</b><em>concevoir et mettre en œuvre des capteurs</em><span>Capteurs in situ et embarqués, électronique, Arduino</span><span>Sonar, flotteurs, drones</span></li>
+<li data-hover><canvas data-i="boat" aria-hidden="true"></canvas><b>Acquisition</b><em>collecter la donnée en mer</em><span>Missions embarquées, CTD, Niskin</span><span>ROV, AUV, USV</span><span>Données satellites</span></li>
+<li data-hover><canvas data-i="code" aria-hidden="true"></canvas><b>Traitement</b><em>garantir sa fiabilité</em><span>Contrôle qualité, Python</span><span>NetCDF, séries temporelles</span></li>
+<li data-hover><canvas data-i="chart" aria-hidden="true"></canvas><b>Analyse</b><em>en dégager une interprétation</em><span>Statistiques, modélisation</span><span>Analyse des données</span></li>
+<li data-hover><canvas data-i="map" aria-hidden="true"></canvas><b>Cartographie</b><em>la visualiser</em><span>SIG, bathymétrie</span><span>Data visualisation</span></li>
+<li class="end"><b>Information activable</b></li>
+</ol>
+</div>
+</section>
 <section class="sec projet" style="padding-top:0" id="projet" data-depth="20">
 <div class="sep wrap" aria-hidden="true"><span class="badge"><i></i>En cours</span></div>
 <div class="wrap">
@@ -414,7 +465,7 @@ const T=[
 $('tools').innerHTML=T.map(x=>`<div class="tool" data-hover><canvas data-i="${x.i}" aria-hidden="true"></canvas><h3>${esc(x.t)}</h3><ul>${x.l.map(([a,b])=>`<li><b>${esc(a)}</b> <span>(${esc(b)})</span></li>`).join('')}</ul></div>`).join('');
 const PA=[{i:'mask',t:'Apnée',d:'Molchanovs Wave 1'},{i:'fish',t:'Chasse sous-marine',d:'et pêche'},{i:'sail',t:'Voile & kitesurf',d:'snorkeling'},{i:'drone',t:'Drones FPV',d:'construire, réparer, voler'},{i:'wave',t:'Musique',d:'production électronique'},{i:'ball',t:'Sport',d:'New York Jets, Girondins de Bordeaux'}];
 $('pas').innerHTML=PA.map(x=>`<div data-hover><canvas data-i="${x.i}" aria-hidden="true"></canvas><span><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></div>`).join('');
-document.querySelectorAll('#tools canvas,#pas canvas').forEach(c=>FX.icon(c,c.dataset.i));
+document.querySelectorAll('#tools canvas,#pas canvas,.chain canvas').forEach(c=>FX.icon(c,c.dataset.i));
 
 /* abysses */
 FX.abyss($('abyss'),{target:$('contact')});
