@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNIDARIA : modèle de dérive des méduses (Copernicus Marine, OpenDrift) - Maxence Lefour</title>
+<meta name="description" content="Moteur de dérive lagrangienne des méduses dans le golfe du Lion, développé par Maxence Lefour au Hackathon Copernicus Marine 2026 avec OpenDrift et les courants Copernicus.">
+<meta name="author" content="Maxence Lefour">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://maxencelefour.fr/projets/cnidaria.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#04080e">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Maxence Lefour - Océanographie">
+<meta property="og:title" content="CNIDARIA : modèle de dérive des méduses (Copernicus Marine, OpenDrift) - Maxence Lefour">
+<meta property="og:description" content="Moteur de dérive lagrangienne des méduses dans le golfe du Lion, développé par Maxence Lefour au Hackathon Copernicus Marine 2026 avec OpenDrift et les courants Copernicus.">
+<meta property="og:url" content="https://maxencelefour.fr/projets/cnidaria.html">
+<meta property="og:image" content="https://maxencelefour.fr/assets/og/cnidaria.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CNIDARIA : modèle de dérive des méduses (Copernicus Marine, OpenDrift) - Maxence Lefour">
+<meta name="twitter:description" content="Moteur de dérive lagrangienne des méduses dans le golfe du Lion, développé par Maxence Lefour au Hackathon Copernicus Marine 2026 avec OpenDrift et les courants Copernicus.">
+<meta name="twitter:image" content="https://maxencelefour.fr/assets/og/cnidaria.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "CNIDARIA : modèle de dérive des méduses (Copernicus Marine, OpenDrift)", "headline": "CNIDARIA : modèle de dérive des méduses (Copernicus Marine, OpenDrift) - Maxence Lefour", "description": "Moteur de dérive lagrangienne des méduses dans le golfe du Lion, développé par Maxence Lefour au Hackathon Copernicus Marine 2026 avec OpenDrift et les courants Copernicus.", "url": "https://maxencelefour.fr/projets/cnidaria.html", "inLanguage": "fr-FR", "image": "https://maxencelefour.fr/assets/og/cnidaria.jpg", "author": {"@type": "Person", "name": "Maxence Lefour", "url": "https://maxencelefour.fr/", "jobTitle": "Étudiant en océanographie physique et biogéochimique", "affiliation": {"@type": "CollegeOrUniversity", "name": "Aix-Marseille Université - OSU Pythéas"}, "address": {"@type": "PostalAddress", "addressLocality": "Marseille", "addressCountry": "FR"}, "knowsAbout": ["Océanographie physique", "Biogéochimie marine", "Instrumentation océanographique", "Traitement de données", "Python", "Modélisation lagrangienne"], "sameAs": ["https://www.linkedin.com/in/maxence-lefour", "https://github.com/max-oceano"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://maxencelefour.fr/"}, {"@type": "ListItem", "position": 2, "name": "CNIDARIA", "item": "https://maxencelefour.fr/projets/cnidaria.html"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/projet.css">
+</head>
+<body data-p="cnidaria">
+<canvas id="topo" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+<header class="top" id="top"><div class="wrap">
+<a class="mark home" href="../index.html" aria-label="Accueil"><canvas id="cube" width="80" height="80" aria-hidden="true"></canvas></a>
+<nav aria-label="Navigation"><a href="../index.html">Accueil</a><a href="../index.html#projets" aria-current="page">Projets</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a><a class="cv" href="../cv/CV_Maxence_Lefour.pdf" download>CV ↓</a></nav>
+</div></header>
+<section class="p-hero" id="hero">
+<div class="cover" id="cover"></div><div class="neat" aria-hidden="true"></div>
+<div class="wrap"><div class="crumb" id="crumb"></div><h1 id="title">CNIDARIA</h1><div class="ctx" id="ctx"></div><p class="lead" id="lead"></p><div class="chips" id="cats"></div></div>
+</section>
+<section class="p-body"><div class="wrap p-grid"><div id="main"></div><aside class="side" id="side"></aside></div></section>
+<section class="rv-sec" id="rv"><div class="wrap"><div class="head"><div><h2>Le rapport</h2><p class="sub" id="rvt"></p></div><a class="btn" id="rvdl" href="#" download>Télécharger le PDF <i>↓</i></a></div>
+<div class="book" id="rvbook"><img id="rvl" alt="Page du rapport"><img id="rvr" alt="Page du rapport"></div>
+<div class="rvbar"><div class="ctl"><button type="button" id="rvp" aria-label="Page précédente">←</button><button type="button" id="rvx" aria-label="Page suivante">→</button></div><span class="num" id="rvn"></span></div></div></section>
+<section class="gal" id="gal"><div class="wrap head"><h2>En images</h2><div class="ctl"><button type="button" id="gp" aria-label="Photo précédente">←</button><button type="button" id="gn" aria-label="Photo suivante">→</button></div></div><div class="strip" id="strip"></div></section>
+<a class="next" id="next" href="#"><div class="wrap"><div><small>Projet suivant</small><b id="nextt"></b></div><i>→</i></div></a>
+<footer class="pfoot"><div class="wrap"><a class="txt" href="mailto:maxence.lfr@gmail.com">maxence.lfr@gmail.com</a><span class="num">© 2026 Maxence Lefour</span></div></footer>
+<script src="../assets/projets-data.js"></script>
+<script src="../assets/fx.js"></script>
+<script src="../assets/projet.js"></script>
+</body>
+</html>

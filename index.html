@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxence Lefour, océanographe - Océanographie physique, données &amp; instrumentation</title>
+<meta name="description" content="Maxence Lefour, étudiant océanographe en Master Sciences de la Mer à Marseille (OSU Pythéas) : océanographie physique, traitement de données et instrumentation. Projets, parcours, stage 2027.">
+<meta name="author" content="Maxence Lefour">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://maxencelefour.fr/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#04080e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Maxence Lefour - Océanographie">
+<meta property="og:title" content="Maxence Lefour, océanographe - Océanographie physique, données &amp; instrumentation">
+<meta property="og:description" content="Maxence Lefour, étudiant océanographe en Master Sciences de la Mer à Marseille (OSU Pythéas) : océanographie physique, traitement de données et instrumentation. Projets, parcours, stage 2027.">
+<meta property="og:url" content="https://maxencelefour.fr/">
+<meta property="og:image" content="https://maxencelefour.fr/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maxence Lefour, océanographe - Océanographie physique, données &amp; instrumentation">
+<meta name="twitter:description" content="Maxence Lefour, étudiant océanographe en Master Sciences de la Mer à Marseille (OSU Pythéas) : océanographie physique, traitement de données et instrumentation. Projets, parcours, stage 2027.">
+<meta name="twitter:image" content="https://maxencelefour.fr/assets/og/home.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Maxence Lefour", "url": "https://maxencelefour.fr/", "jobTitle": "Étudiant en océanographie physique et biogéochimique", "affiliation": {"@type": "CollegeOrUniversity", "name": "Aix-Marseille Université - OSU Pythéas"}, "address": {"@type": "PostalAddress", "addressLocality": "Marseille", "addressCountry": "FR"}, "knowsAbout": ["Océanographie physique", "Biogéochimie marine", "Instrumentation océanographique", "Traitement de données", "Python", "Modélisation lagrangienne"], "sameAs": ["https://www.linkedin.com/in/maxence-lefour", "https://github.com/max-oceano"], "@id": "https://maxencelefour.fr/#maxence"}, {"@type": "WebSite", "@id": "https://maxencelefour.fr/#site", "url": "https://maxencelefour.fr/", "name": "Maxence Lefour - Océanographie", "inLanguage": "fr-FR", "author": {"@id": "https://maxencelefour.fr/#maxence"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<canvas id="topo" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+
+<header class="top" id="top"><div class="wrap">
+<a class="mark home" href="#surface" aria-label="Retour en haut de page"><canvas id="cube" width="80" height="80" aria-hidden="true"></canvas></a>
+<nav aria-label="Navigation"><a href="index.html" aria-current="page">Accueil</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a><a class="cv" href="cv/CV_Maxence_Lefour.pdf" download>CV ↓</a></nav>
+</div></header>
+
+<aside class="gauge" aria-hidden="true"><span class="val" id="dval">0 m</span><div class="win"><div class="tape" id="tape"></div></div></aside>
+
+<style>
+.hero{position:relative;z-index:0;height:100svh;min-height:640px;overflow:hidden;background:#08111d;cursor:crosshair}
+.hero canvas#field{position:absolute;inset:0;width:100%;height:100%}
+.neat{position:absolute;inset:78px 18px 18px;border:1px solid var(--line2);pointer-events:none}
+.neat::before,.neat::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,var(--mist) 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px 12px);opacity:.7}
+.neat::before{top:0}.neat::after{bottom:0;transform:scaleY(-1)}
+.neat .c{position:absolute;font:13px var(--mono);color:var(--mist);background:#08111d;padding:0 6px}
+.neat .a{top:-9px;left:24px}.neat .b{top:-9px;right:24px}.neat .d{bottom:-9px;right:24px}
+.cart{position:absolute;top:104px;left:clamp(34px,6vw,90px);border:1px solid var(--line2);background:rgba(8,17,29,.86);padding:14px 18px 15px;pointer-events:none;max-width:320px}
+.cart::after{content:"";position:absolute;inset:4px;border:1px solid var(--line);pointer-events:none}
+.cart b{display:block;font:italic 400 21px/1.2 var(--serif);letter-spacing:.01em}
+.cart span{display:block;font:italic 300 15px/1.4 var(--serif);color:var(--mist);margin-top:4px}
+.cart span em{font-style:italic;color:var(--foam);font-weight:400}
+.hero-txt{position:absolute;left:clamp(34px,6vw,90px);right:clamp(34px,6vw,90px);bottom:clamp(60px,13vh,140px);pointer-events:none;max-width:1180px}
+.hero-txt>*{pointer-events:auto}
+.hero h1{font-size:clamp(34px,5.6vw,88px);font-weight:500;letter-spacing:-.035em;line-height:1.02}
+.hero h1 .pre{font-size:.36em;font-weight:400;letter-spacing:0;color:#c3d3e0}
+.hero h1 .pre i{animation-delay:0s!important}
+.hero h1 em{font:italic 300 1em var(--serif);color:var(--acc);letter-spacing:0;padding:0 .04em}
+.hero h1 span+span{margin-top:.12em}
+.hero::after{content:"";position:absolute;left:0;bottom:0;width:85%;height:80%;background:radial-gradient(ellipse at 15% 85%,rgba(8,17,29,.88),rgba(8,17,29,.5) 45%,transparent 75%);pointer-events:none;z-index:0}
+.hero-txt{z-index:1}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.1s}.hero h1 span:nth-child(3) i{animation-delay:.22s}
+.who{margin-bottom:18px;font-size:clamp(20px,2.1vw,28px);font-weight:500;color:var(--acc);letter-spacing:.01em;text-shadow:0 0 24px rgba(200,242,90,.35)}
+.who span{display:block;overflow:hidden}.who i{display:block;font-style:normal;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{transform:none}}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:34px}
+.btn.solid{background-color:rgba(8,17,29,.75)}
+.probe{position:absolute;left:0;top:0;pointer-events:none;font:13px/1.5 var(--mono);color:var(--foam);background:rgba(4,8,14,.88);border:1px solid var(--line2);padding:7px 10px;white-space:nowrap;opacity:0;transition:opacity .2s;z-index:3}
+.probe b{font-weight:500;color:var(--acc)}
+.cap{position:absolute;right:30px;top:96px;font-size:14px;color:var(--mist);background:#08111d;padding:2px 8px;pointer-events:none}
+.duckn{position:absolute;right:30px;top:124px;font:13px var(--mono);color:#ffd23f;background:#08111d;padding:2px 8px;opacity:0;transition:opacity .3s;pointer-events:none}
+@media(max-width:700px){.neat{inset:70px 10px 10px}.neat .b,.cap,.duckn{display:none}.cart{top:92px;left:24px;right:24px}.hero-txt{left:24px;right:24px}}
+</style>
+<section class="hero" id="surface" data-depth="0">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="neat" aria-hidden="true"></div>
+<div class="hero-txt">
+<p class="who"><span><i>Maxence Lefour</i></span></p>
+<h1><span class="pre"><i>Étudiant en</i></span><span><i>Océanographie physique,</i></span><span><i>données <em>&amp;</em> instrumentation.</i></span></h1>
+<div class="row"><a class="btn solid" href="#projet">Le projet en cours <i>↓</i></a><a class="live" href="#contact"><span class="dot"></span>Stage océanographie · été 2027</a></div>
+</div>
+</section>
+
+<style>
+.sec{padding:clamp(90px,12vw,150px) 0}
+.projet .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.projet h2{margin:0 0 24px}
+.projet{padding-top:0}
+.projet>.sep{margin-top:clamp(70px,8vw,110px)}
+.projet .obj{font-weight:500;color:var(--foam)}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;max-width:520px;counter-reset:st}
+.steps li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;padding:0 0 16px;counter-increment:st}
+.steps li::after{content:"";position:absolute;left:13px;top:26px;bottom:0;width:1px;background:var(--line2)}
+.steps li:last-child::after{display:none}
+.steps i{grid-row:span 2;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line2);font:500 12px var(--mono);color:var(--mist);font-style:normal;background:var(--bg,#08111d)}
+.steps i::before{content:counter(st,decimal-leading-zero)}
+.steps b{font-weight:500;font-size:16px;line-height:28px}
+.steps span{font-size:14px;color:var(--mist)}
+.steps .now i{border-color:var(--acc);color:var(--abyss);background:var(--acc);box-shadow:0 0 14px rgba(200,242,90,.4)}
+.steps .now b::after{content:"en cours";margin-left:10px;font:500 12px var(--mono);color:var(--acc);border:1px solid rgba(200,242,90,.5);padding:2px 7px;vertical-align:2px}
+.projet .sub{font-size:clamp(19px,1.7vw,23px);color:var(--acc);font-weight:300;margin:-8px 0 22px;max-width:30ch;line-height:1.35}
+.sep{position:relative;height:1px;margin-bottom:clamp(70px,9vw,110px)}
+.sep::before{content:"";position:absolute;left:var(--gut);right:var(--gut);top:0;height:1px;background:linear-gradient(90deg,var(--acc),var(--line2) 30%,var(--line) 70%,transparent)}
+.badge{position:absolute;left:var(--gut);top:-17px;display:inline-flex;align-items:center;gap:3px;height:34px;padding:0 14px 0 12px;background:var(--bg,#08111d);border:1px solid var(--acc);color:var(--acc);font:500 14px var(--mono)}
+.badge i{display:block;width:8px;height:8px;background:var(--acc);margin-right:10px;box-shadow:0 0 8px rgba(200,242,90,.6)}
+.projet .intro{color:#c3d3e0;max-width:52ch}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:36px}
+.shots .slot{aspect-ratio:4/3}
+.vox{position:relative;aspect-ratio:1.05;border:1px solid var(--line);background:radial-gradient(ellipse at 55% 50%,rgba(120,170,200,.08),transparent 62%)}
+.vox canvas{width:100%;height:100%;display:block}
+.vox .corner{position:absolute;font:13px var(--mono);color:var(--mist);padding:10px 12px;pointer-events:none}
+.vox .tl{top:0;left:0}.vox .br{bottom:0;right:0}
+.under{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:900px){.projet .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec projet" style="padding-top:0" id="projet" data-depth="20">
+<div class="sep wrap" aria-hidden="true"><span class="badge"><i></i>En cours</span></div>
+<div class="wrap">
+<div class="rv">
+<h2 class="scr">Projet de construction d'un capteur de pression</h2>
+<p class="sub">Ce que la houle du large devient au fond d'une calanque.</p>
+<p class="intro">Je conçois un capteur de pression et de température, posé au fond de Sormiou ou de Morgiou le temps d'une plongée.</p>
+<p class="intro" style="margin-top:12px"><b class="obj">Objectif :</b> comparer l'agitation réelle sous la surface à la houle mesurée au large par la bouée du Planier.</p>
+<ol class="steps">
+<li class="now"><i></i><b>Construction du capteur</b><span>électronique, boîtier étanche</span></li>
+<li><i></i><b>Calibration</b><span>pression et température en bassin</span></li>
+<li><i></i><b>Tests</b><span>étanchéité, autonomie, enregistrement</span></li>
+<li><i></i><b>Installation</b><span>pose en plongée au fond de la calanque</span></li>
+<li><i></i><b>Récolte des données</b><span>sessions de quelques heures</span></li>
+<li><i></i><b>Traitement</b><span>spectres de houle, comparaison au Planier</span></li>
+</ol>
+<div class="shots">
+<figure class="slot"><img src="assets/img/capteur-plan-1.jpg" alt="Vue éclatée du capteur de fond : capteur de pression, joints, électronique, batterie, boîtier étanche et lest" loading="lazy"><figcaption>fig. 1 - plan de principe du capteur</figcaption></figure>
+<figure class="slot"><img src="assets/img/capteur-plan-2.jpg" alt="Coupe d'une calanque : houle du large mesurée au Planier et capteur posé au fond" loading="lazy"><figcaption>fig. 2 - principe de mesure</figcaption></figure>
+</div>
+</div>
+<div class="rv">
+<div class="vox" id="voxw"><canvas id="vox" aria-label="Bloc voxel d'une calanque qui pivote au survol : relief, eau, houle, et le capteur posé au fond"></canvas></div>
+<div class="under"><a class="btn" href="projets/capteur-de-fond.html">Découvrir le projet <i>→</i></a></div>
+</div>
+</div>
+</section>
+
+<style>
+.projets .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.projets h2{margin-top:18px}
+.ctl{display:flex;gap:10px}
+.ctl button{width:48px;height:48px;background:rgba(8,17,29,.7);border:1px solid var(--line2);color:var(--foam);font-size:18px;cursor:pointer;transition:border-color .2s,color .2s}
+.ctl button:hover{border-color:var(--acc);color:var(--acc)}
+.ctl button:disabled{opacity:.35;cursor:default;border-color:var(--line2);color:var(--foam)}
+.track{--pl:max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)));position:relative;z-index:3;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pl);padding:12px var(--pl) 34px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.track::after{content:"";flex:0 0 1px}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.plate{--mx:50%;--my:50%;flex:0 0 min(84vw,410px);scroll-snap-align:start;position:relative;text-decoration:none;background:linear-gradient(180deg,#0b1726,#08111d);border:1px solid var(--line);transition:border-color .35s,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));display:flex;flex-direction:column}
+.plate::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx) var(--my),rgba(200,242,90,.11),transparent 65%);opacity:0;transition:opacity .35s}
+.plate:hover{border-color:rgba(200,242,90,.55);box-shadow:0 30px 60px -30px rgba(200,242,90,.22)}
+.plate:hover::after{opacity:1}
+.plate .vis{position:relative;aspect-ratio:16/10;border-bottom:1px solid var(--line);overflow:hidden;background:#08111d}
+.plate .vis canvas,.plate .vis img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.plate .vis img{transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1);filter:saturate(.85)}
+.plate:hover .vis img{transform:scale(1.05)}
+.plate .inset{position:absolute;right:12px;bottom:12px;width:44%;aspect-ratio:16/10;background:rgba(4,8,14,.9);border:1px solid var(--line2);transition:border-color .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.plate .inset canvas{position:absolute;inset:0;width:100%;height:100%}
+.plate:hover .inset{border-color:var(--acc);transform:translateY(-4px)}
+.plate .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.plate .tag{display:flex;justify-content:space-between;font-size:14px;color:var(--mist)}
+.plate .tag span:last-child{font-family:var(--mono);font-size:13px}
+.plate h3{font-size:27px;font-weight:400;letter-spacing:-.01em}
+.plate p{color:#b5c7d6;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{font-size:13px;font-weight:500;padding:3px 9px;border:1px solid rgba(200,242,90,.45);color:var(--acc)}
+.plate .stack{font:13px/1.5 var(--mono);color:var(--mist)}
+.plate .go{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;color:var(--acc);border-top:1px solid var(--line)}
+.plate .go i{font-style:normal;transition:transform .35s}
+.plate:hover .go i{transform:translateX(6px)}
+.plate .k{position:absolute;width:9px;height:9px;border:1px solid var(--acc);opacity:0;transition:opacity .3s}
+.plate:hover .k{opacity:1}
+.k1{top:-5px;left:-5px;border-right:0!important;border-bottom:0!important}.k2{top:-5px;right:-5px;border-left:0!important;border-bottom:0!important}
+.k3{bottom:-5px;left:-5px;border-right:0!important;border-top:0!important}.k4{bottom:-5px;right:-5px;border-left:0!important;border-top:0!important}
+.prog{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:flex;align-items:center;gap:16px}
+.prog .bar{flex:1;height:1px;background:var(--line);position:relative}
+.prog .bar b{position:absolute;top:-1px;height:3px;background:var(--acc);box-shadow:0 0 10px var(--acc);left:0;width:20%;transition:left .2s}
+</style>
+<section class="sec projets" id="projets" data-depth="200">
+<div class="wrap head rv">
+<div><h2 class="scr">Projets</h2></div>
+<div class="ctl"><button type="button" id="prev" aria-label="Projet précédent">←</button><button type="button" id="next" aria-label="Projet suivant">→</button></div>
+</div>
+<div class="track" id="track" tabindex="0" aria-label="Carrousel des projets"></div>
+<div class="prog"><span class="num" id="pidx">1 / 5</span><div class="bar"><b id="pbar"></b></div></div>
+</section>
+
+<style>
+.parcours .top-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.parcours h2{margin-top:18px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);height:clamp(520px,44vw,620px);margin-top:40px;border:1px solid var(--line);background:rgba(8,17,29,.6)}
+.map{position:relative;border-right:1px solid var(--line)}
+.map canvas{display:block;width:100%;height:100%}
+.map .corner{position:absolute;font:13px var(--mono);color:var(--mist);padding:10px 12px;pointer-events:none}
+.map .tl{top:0;left:0}
+.card{display:grid;grid-template-rows:42% minmax(0,1fr);background:rgba(4,8,14,.7);overflow:hidden;min-height:0}
+.card .ph{background:#08111d;position:relative;overflow:hidden;min-height:0}
+.card .ph img{transition:opacity .35s}
+.card .ph img,.card .ph canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card.has .ph canvas,.card:not(.has) .ph img{display:none}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88)}
+.card .in{display:grid;gap:12px;align-content:start;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.card .subs{display:grid;gap:8px;margin-top:10px;padding-left:12px;border-left:1px solid var(--acc)}
+.card .subs b{display:block;font-weight:500;font-size:14.5px}
+.card .subs span{font-size:14px;color:var(--mist)}
+.card .bl{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:3px;font-size:14px;color:#b5c7d6}
+.card .bl li{padding-left:14px;position:relative}
+.card .bl li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--acc)}
+.card .note{font-size:13px;color:var(--mist);margin-top:10px;font-style:italic}
+.card .ent+.ent{padding-top:14px;border-top:1px solid var(--line)}
+.card .ent h3{font-size:17px;margin:2px 0 4px;line-height:1.25}
+.card .ent p{font-size:14.5px}
+.card .place{font:italic 400 24px var(--serif);color:var(--acc)}
+.card .in{padding:16px 20px 18px}
+.card .num{color:var(--acc)}
+.card h3{font-size:21px;margin:6px 0 8px}
+.card p{font-size:15px;color:#b5c7d6}
+.stops{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:1fr;border-left:1px solid var(--line)}
+.stops button{min-height:86px;background:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--foam);text-align:left;padding:16px 16px 18px;cursor:pointer;min-height:44px;font:inherit;position:relative;transition:background .25s}
+.stops button::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--acc);transition:width .4s}
+.stops button[aria-pressed=true]::before{width:100%}
+.stops button:hover,.stops button[aria-pressed=true]{background:rgba(200,242,90,.05)}
+.stops b{display:block;font:italic 400 19px var(--serif)}
+.stops span{font:13px var(--mono);color:var(--mist)}
+.stops .nx b{color:var(--acc)}
+@media(max-width:900px){.stops{grid-template-columns:repeat(3,minmax(0,1fr))}.stops button{padding:14px 12px 16px;min-height:80px}.stops b{font-size:18px;line-height:1.2}.stops span{font-size:12.5px;display:block;margin-top:5px}.card{height:620px;grid-template-rows:230px minmax(0,1fr)!important}.card .in{scrollbar-width:auto;scrollbar-color:var(--acc) rgba(43,74,108,.35);padding-right:14px}.card .in::-webkit-scrollbar{width:8px}.card .in::-webkit-scrollbar-thumb{background:var(--acc)}.card .in::-webkit-scrollbar-track{background:rgba(43,74,108,.35)}.card .ent h3{font-size:18px}.card .ent p,.card .bl,.card .subs span{font-size:15px}.mapgrid{grid-template-columns:minmax(0,1fr);height:auto}.map{height:300px}.card{grid-template-rows:240px auto}.map{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="sec parcours" id="parcours" data-depth="1000">
+<div class="wrap">
+<div class="top-row rv"><div><h2 class="scr">Mon parcours</h2></div></div>
+<div class="rv"><div class="mapgrid"><div class="map" id="map"><canvas id="atlas" aria-label="Carte en points : Dublin, Paris, Sydney, Lizard Island, Marseille, reliés par une route"></canvas></div><div class="card" id="card"><div class="ph"><img id="cimg" alt=""><canvas id="czoom" aria-hidden="true"></canvas></div><div class="in" id="cin"></div></div></div>
+<div class="stops" id="stops"></div></div>
+</div>
+</section>
+
+<style>
+.skills .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 36px;margin-top:44px}
+.tool{padding:8px 0 24px;position:relative}
+
+.tool canvas{width:44px;height:44px;image-rendering:pixelated;display:block;margin-bottom:20px;filter:drop-shadow(0 0 8px rgba(200,242,90,.35))}
+.tool h3{margin-bottom:14px}
+.tool ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;color:#b5c7d6;font-size:16px}
+.tool li::before{content:"› ";color:var(--line2)}
+.tool li b{font-weight:400;color:#c9d7e2}
+.tool li span{color:var(--mist)}
+.passions{margin-top:64px}
+.passions h3{font:italic 400 30px var(--serif);margin-bottom:20px}
+.pas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.pas div{border:1px solid var(--line);padding:18px;display:flex;gap:14px;align-items:center;background:rgba(8,17,29,.55);transition:border-color .3s,background .3s}
+.pas div:hover{border-color:rgba(200,242,90,.5);background:rgba(200,242,90,.04)}
+.pas canvas{width:36px;height:36px;image-rendering:pixelated;flex:none}
+.pas b{display:block;font-weight:500;font-size:16px}
+.pas span{font-size:14px;color:var(--mist)}
+
+
+</style>
+<section class="sec skills" id="competences" data-depth="1500">
+<div class="wrap">
+<div class="rv"><h2 class="scr">Compétences</h2></div>
+<div class="grid rv" id="tools"></div>
+<div class="passions rv"><h3>Passions</h3><div class="pas" id="pas"></div></div>
+</div>
+</section>
+
+<style>
+.contact{position:relative;padding:0;overflow:hidden;background:linear-gradient(rgba(3,6,11,0),#03060b 180px)}
+.contact canvas#abyss{position:absolute;inset:0;width:100%;height:100%}
+.contact .wrap{position:relative;padding-top:clamp(110px,12vw,170px);padding-bottom:clamp(90px,10vw,140px);pointer-events:none}
+.contact .cfoot{position:relative;background:rgba(4,8,14,.92);border-top:1px solid var(--line)}
+.contact .cfoot .wrap{padding:22px var(--gut) 30px}
+.contact .wrap>*{pointer-events:auto}
+.contact h2{font-size:clamp(30px,4.4vw,58px);margin:20px 0 32px;max-width:22ch}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);max-width:980px}
+.det{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--line2);background:rgba(4,8,14,.6)}
+.det dt,.det dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.det dt{color:var(--mist);font-size:15px;padding-right:24px}
+.det dd{font-size:16px}
+.chan{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.chan .row2{display:flex;gap:24px;flex-wrap:wrap;margin-top:8px}
+.chan small{display:block;font-size:14px;color:var(--mist)}
+@media(max-width:800px){.cgrid{grid-template-columns:minmax(0,1fr)}.contact .wrap{padding-bottom:80px}}
+</style>
+<section class="contact" id="contact" data-depth="2000">
+<canvas id="abyss" aria-hidden="true"></canvas>
+<div class="wrap rv">
+<p class="live"><span class="dot"></span>Disponible</p>
+<h2>Recherche de stage en océanographie physique, instrumentation et traitement de données.</h2>
+<div class="cgrid">
+<dl class="det"><dt>Durée</dt><dd>2 à 3 mois</dd><dt>Début</dt><dd>dès le 21 mai 2027</dd><dt>Domaines</dt><dd>instrumentation, océanographie physique et biogéochimique, traitement de données, terrain, embarqué</dd><dt>Mobilité</dt><dd>France et international</dd></dl>
+<div class="chan">
+<a class="btn" href="cv/CV_Maxence_Lefour.pdf" download>Télécharger le CV <i>↓</i></a>
+<div class="row2"><a class="txt" href="https://www.linkedin.com/in/maxence-lefour" rel="noopener">LinkedIn</a><a class="txt" href="https://github.com/max-oceano" rel="noopener">GitHub</a></div>
+<p><small>E-mail</small><a class="txt" href="mailto:maxence.lfr@gmail.com">maxence.lfr@gmail.com</a></p>
+</div>
+</div>
+</div>
+<footer class="cfoot"><div class="wrap"><span class="num">© 2026 Maxence Lefour</span></div></footer>
+</section>
+
+<style>
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--abyss);border:1px solid var(--acc);padding:12px 18px;font-size:15px;opacity:0;transition:.3s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/world.js"></script>
+<script src="assets/fx.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),FX=window.FX;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+FX.glow($('glow'));
+FX.cube($('cube'));
+FX.topo($('topo'));
+
+/* couverture */
+const hero=$('surface');
+FX.field($('field'),{target:hero});
+
+/* voxel */
+FX.voxel($('vox'),{target:$('voxw')});
+
+/* projets */
+const P=[
+ {s:'cnidaria',k:'drift',t:'CNIDARIA',g:'Hackathon Copernicus Marine',y:'2026',img:'assets/img/cnidaria-copernicus.jpg',alt:'Bannière du Copernicus Marine Service Hackathon 2026',c:['Data','Océanographie'],st:['Python','OpenDrift','Copernicus Marine','GitLab'],d:"Modélisation de la dérive des méduses dans le golfe du Lion à partir des courants Copernicus Marine : remonter des échouages jusqu'aux blooms pour anticiper le colmatage des prises d'eau de mer à Marseille."},
+ {s:'antedon',k:'ctd',t:'Rapport de sortie en mer',g:'Master Sciences de la Mer',y:'2026',img:'assets/img/antedon-pont.jpg',alt:"Mise à l'eau d'un filet à plancton depuis le pont de l'Antedon II",c:['Océanographie','Instrumentation'],st:['CTD','Niskin','Filets WP2 et manta','Python'],d:"Campagne océanographique à bord de l'Antedon II : profils CTD, prélèvements et plancton en rade de Marseille, puis analyse physique et biogéochimique de la colonne d'eau, mise en perspective avec la série SOMLIT depuis 1997."},
+ {s:'lizard-island',k:'island',t:'Lizard Island',g:'Bénévolat',y:'2026',img:'assets/img/lizard-sylvia.jpg',alt:"Le bateau Sylvia de la Lizard Island Research Station sur la plage",c:['Terrain','Instrumentation'],st:['Maintenance','Navires scientifiques','Données environnementales'],d:"Support terrain aux chercheurs de la Lizard Island Research Station, sur la Grande Barrière de Corail : logistique, sorties en mer, réparations et entretien des bateaux."},
+ {s:'vague-de-chaleur-2016',k:'heat',t:'Autopsie d’une vague de chaleur',g:'Projet personnel',y:'2025',img:'assets/img/gbr-gorgone.jpg',alt:'Gorgone rouge sur un récif',c:['Data','Océanographie'],st:['Python','xarray','Pandas','Cartopy','NetCDF'],d:"Modélisation de la vague de chaleur marine de 2016 sur la Grande Barrière à partir des données satellites NOAA, pour mesurer son lien avec le blanchissement et la mortalité des coraux."},
+ {s:'capteur-de-fond',k:'signal',t:'Capteur de fond',g:'Projet personnel',y:'2026',c:['Instrumentation','Data'],st:['Capteur pression / température','Électronique','Python'],d:"Conception et fabrication d'un capteur de pression posé au fond des Calanques, pour relier l'agitation mesurée au fond à la houle du large (bouée du Planier)."}
+];
+const track=$('track');
+track.innerHTML=P.map(p=>`<a class="plate" href="projets/${p.s}.html" draggable="false"><span class="k k1"></span><span class="k k2"></span><span class="k k3"></span><span class="k k4"></span><div class="vis">${p.img?`<img src="${p.img}" alt="${esc(p.alt)}" draggable="false"><span class="inset"><canvas data-k="${p.k}" aria-hidden="true"></canvas></span>`:`<canvas data-k="${p.k}" aria-hidden="true"></canvas>`}</div><div class="body"><span class="tag"><span>${esc(p.g)}</span><span>${p.y}</span></span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="chips">${p.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p class="stack">${p.st.map(esc).join(' · ')}</p><span class="go">Découvrir <i>→</i></span></div></a>`).join('');
+track.querySelectorAll('.plate').forEach(pl=>{
+  const cv=pl.querySelector('canvas');FX.mini(cv,cv.dataset.k,pl);
+  pl.addEventListener('pointermove',e=>{const r=pl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;pl.style.setProperty('--mx',x*100+'%');pl.style.setProperty('--my',y*100+'%');if(!FX.RM){pl.style.setProperty('--ry',(x-.5)*6+'deg');pl.style.setProperty('--rx',(.5-y)*5+'deg')}});
+  pl.addEventListener('pointerleave',()=>{pl.style.setProperty('--rx','0deg');pl.style.setProperty('--ry','0deg')});
+});
+const plates=[...track.querySelectorAll('.plate')];
+$('pbar').style.width=100/plates.length+'%';
+const padL=()=>parseFloat(getComputedStyle(track).paddingLeft)||0;
+const idx=()=>{let b=0,d=1e9;plates.forEach((p,i)=>{const x=Math.abs(p.offsetLeft-padL()-track.scrollLeft);if(x<d){d=x;b=i}});return b};
+const go=i=>{i=Math.max(0,Math.min(plates.length-1,i));track.scrollTo({left:plates[i].offsetLeft-padL(),behavior:FX.RM?'auto':'smooth'})};
+$('prev').addEventListener('click',()=>go(idx()-1));$('next').addEventListener('click',()=>go(idx()+1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+const upd=()=>{const max=track.scrollWidth-track.clientWidth,f=max>0?track.scrollLeft/max:0;$('pidx').textContent=`${idx()+1} / ${plates.length}`;$('pbar').style.left=f*(100-100/plates.length)+'%';$('prev').disabled=track.scrollLeft<4;$('next').disabled=track.scrollLeft>max-4};
+track.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+let dn=null,moved=false;
+track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dn={x:e.clientX,s:track.scrollLeft};moved=false});
+addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x;if(Math.abs(dx)>4){moved=true;track.classList.add('drag')}if(moved)track.scrollLeft=dn.s-dx});
+addEventListener('pointerup',()=>{if(!dn)return;const was=moved;dn=null;if(was){track.classList.remove('drag');go(idx())}});
+track.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+track.addEventListener('dragstart',e=>e.preventDefault());
+
+/* pages à venir, CV */
+const toast=$('toast');let tt;const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)};
+
+
+/* parcours : carte des escales */
+const S=[
+ {name:'Bordeaux',lat:44.84,lon:-0.58,w:'2019',e:[{w:'2019',t:'Baccalauréat scientifique, mention bien',p:'Lycée Gustave Eiffel.',li:["Spécialité sciences de l'ingénieur",'Option sciences du numérique']}]},
+ {name:'Dublin',lat:53.35,lon:-6.26,w:'2022',img:['assets/img/dublin.jpg'],e:[{w:'2022',t:'BSc Digital Ecosystems & Data Strategy - Dorset College',p:'Échange universitaire : dernière année de bachelor à Dublin.'}]},
+ {name:'Paris',lat:48.86,lon:2.35,w:'2019 - 2025',img:['assets/img/paris-ldv.jpg'],e:[{w:'2022 - 2025',t:'Consultant Data & Search Marketing - Eskimoz',p:'Alternance puis CDI.',li:['Traitement de grands volumes de données web','Dashboards de suivi de KPI','Scripts et automatisations']},{w:'2022 - 2024',t:'Master Data & E-business - IIM',p:'Pôle Léonard de Vinci.',li:['Data analytics et statistiques','API et automatisation','Développement web (HTML, JavaScript)','RGPD'],sub:[['HydroVinci - chargé de communication','association étudiante d’ingénierie navale, Energy Boat Challenge'],['Léovoile - chargé de communication','association de voile du Pôle Léonard de Vinci'],['TEDxPULV - secrétaire','organisation de conférences TEDx']]},{w:'2019 - 2021',t:'Bachelor généraliste web et audiovisuel - IIM',p:'Pôle Léonard de Vinci.'}]},
+ {name:'Sydney',lat:-33.87,lon:151.21,w:'2025 - 2026',img:['assets/img/syd-opera.jpg','assets/img/sydney-npws.jpg','assets/img/aus-whitsunday.jpg','assets/img/australie-road.jpg','assets/img/aus-plongee.jpg','assets/img/aus-apnee.jpg','assets/img/sydney-bushcare2.jpg'],e:[{w:'2025 - 2026',t:'Année de césure en Australie',p:"Travailler, voyager et préparer ma reconversion en océanographie : niveau Open Water, plongées en Australie et aux Philippines, projet marine heatwave en Python.",sub:[['Bushcare - Randwick City Council','restauration des dunes de Maroubra'],['Tangaroa Blue Foundation','plongeur bénévole, nettoyage sous-marin et collecte de données']],note:'Multiples expériences professionnelles à travers le pays.'}]},
+ {name:'Lizard Island',lat:-14.67,lon:145.45,w:'2026',img:['assets/img/liz-station.jpg','assets/img/lizard-equipe.jpg','assets/img/liz-usv2.jpg','assets/img/liz-workshop.jpg','assets/img/liz-plage.jpg'],e:[{w:'mai - juin 2026',t:'Support scientifique terrain - Lizard Island Research Station',p:"Support logistique aux équipes de recherche, relevé des données environnementales de la station, réparations au workshop et entretien de la flotte de petits navires."}]},
+ {name:'Marseille',lat:43.30,lon:5.37,w:'depuis 2026',img:['assets/img/mrs-oceanomed.jpg','assets/img/mrs-amphi.jpg','assets/img/mrs-ctd.jpg','assets/img/mrs-treuil.jpg','assets/img/mrs-labo.jpg','assets/img/marseille-endoume.jpg'],e:[{w:'depuis 2026',t:'Master Sciences de la Mer - Océanographie physique & biogéochimique',p:'OSU Pythéas, Aix-Marseille Université, MIO.',li:['Océanographie physique, couplage physique-biogéochimie','Modélisation et statistiques','Mesures biologiques et chimiques','Sorties en mer et travaux à la station marine d’Endoume']}]}
+];
+const map=FX.atlas($('atlas'),S);
+{const cv=$('atlas'),pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ cv.addEventListener('pointermove',e=>{cv.style.cursor=map.hit(...pos(e))>=0?'pointer':'default'});
+ cv.addEventListener('click',e=>{const i=map.hit(...pos(e));if(i>=0){auto=false;pick(i)}});}
+/* zoom en points autour d'une escale sans photo */
+const WB=window.WORLD.rows.map(r=>[...r].map(c=>parseInt(c,16).toString(2).padStart(4,'0')).join(''));
+function zoom(s){const cv=$('czoom'),{x,w,h}=FX.fit(cv),Wd=window.WORLD,span=11,st=.5;x.fillStyle='#08111d';x.fillRect(0,0,w,h);
+  const cols=Math.round(span*2/st),cs=w/cols,rows=Math.ceil(h/cs);
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const lon=s.lon-span+i*st,lat=s.lat+(rows/2-j)*st,bi=Math.floor((Wd.b1-lat)/Wd.st),bj=Math.floor((lon-Wd.l0)/Wd.st);const land=WB[bi]&&WB[bi][bj]==='1';
+    x.fillStyle=land?'rgba(142,166,191,.55)':'rgba(43,74,108,.35)';const r=land?cs*.55:cs*.18;x.fillRect(i*cs+cs/2-r/2,j*cs+cs/2-r/2,r,r)}
+  x.fillStyle='#c8f25a';x.fillRect(w/2-6,h/2-6,12,12);x.strokeStyle='rgba(200,242,90,.5)';x.strokeRect(w/2-16,h/2-16,32,32);
+  x.font='italic 22px "IBM Plex Serif",serif';x.fillStyle='#e6eef3';x.fillText(s.name,w/2+24,h/2+8)}
+$('stops').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><b>${esc(s.name)}</b><span>${esc(s.w)}</span></button>`).join('')+`<button type="button" class="nx" data-next><b>Prochaine escale</b><span>été 2027</span></button>`;
+let cur=-1,auto=true;
+let slide=null,pickTok=0;
+function pick(i){cur=i;map.set(i);const s=S[i];
+  $('cin').innerHTML=`<span class="place">${esc(s.name)}</span>`+s.e.map(x=>`<div class="ent"><span class="num">${esc(x.w)}</span><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p>${x.li?`<ul class="bl">${x.li.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}${x.sub?`<div class="subs">${x.sub.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`:''}${x.note?`<p class="note">${esc(x.note)}</p>`:''}</div>`).join('');
+  $('cin').scrollTop=0;
+  const im=$('cimg');clearInterval(slide);$('card').classList.toggle('has',!!s.img);
+  const tok=++pickTok;im.style.opacity=1;
+  if(s.img){let k=0;im.src=s.img[0];im.alt=s.e[0].t;if(s.img.length>1)slide=setInterval(()=>{if(tok!==pickTok)return;k=(k+1)%s.img.length;im.style.opacity=0;setTimeout(()=>{if(tok!==pickTok)return;im.src=s.img[k];im.style.opacity=1},350)},3200)}else zoom(s);
+  document.querySelectorAll('#stops [data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))}
+$('stops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;auto=false;if(b.dataset.next!==undefined){location.hash='#contact';return}pick(+b.dataset.i)});
+$('stops').addEventListener('pointerover',e=>{const b=e.target.closest('[data-i]');if(b){auto=false;pick(+b.dataset.i)}});
+pick(5);addEventListener('resize',()=>cur>=0&&!S[cur].img&&zoom(S[cur]));
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){map.show();o.disconnect();let k=0;const it=setInterval(()=>{if(!auto){clearInterval(it);return}pick(k%S.length);k++},3500)}},{threshold:.35}).observe($('map'));
+
+/* compétences + passions */
+const T=[
+ {i:'code',t:'Code & données',l:[['Traitement de données','Python, Pandas, NumPy, xarray'],['Data visualisation','Matplotlib, dashboards'],['Statistiques','tests, estimation, régression'],['Modélisation','OpenDrift, Fortran'],['Développement web','HTML, CSS, JavaScript, SQL']]},
+ {i:'probe',t:'Mesure océanographique',l:[['Prélèvements en mer','CTD, bouteilles Niskin, filets manta et WP2'],['Chimie de l’eau de mer','oxygène dissous, nutriments, pH, alcalinité'],['Instrumentation','capteurs, Arduino'],['Analyse de la colonne d’eau','profils de température et de salinité']]},
+ {i:'map',t:'Cartographie',l:[['SIG','QGIS'],['Cartographie scientifique','bibliothèques Python : Cartopy, cmocean, Matplotlib'],['Données satellites et modèles','NetCDF, Copernicus Marine, NOAA']]},
+ {i:'drone',t:'Terrain & projet',l:[['Collecte de données','terrain, plongée'],['Gestion de projet','planification, travail en équipe'],['Logistique et maintenance','station, navires, drones'],['Langues','anglais C1, espagnol']]}
+];
+$('tools').innerHTML=T.map(x=>`<div class="tool" data-hover><canvas data-i="${x.i}" aria-hidden="true"></canvas><h3>${esc(x.t)}</h3><ul>${x.l.map(([a,b])=>`<li><b>${esc(a)}</b> <span>(${esc(b)})</span></li>`).join('')}</ul></div>`).join('');
+const PA=[{i:'mask',t:'Apnée',d:'Molchanovs Wave 1'},{i:'fish',t:'Chasse sous-marine',d:'et pêche'},{i:'sail',t:'Voile & kitesurf',d:'snorkeling'},{i:'drone',t:'Drones FPV',d:'construire, réparer, voler'},{i:'wave',t:'Musique',d:'production électronique'},{i:'ball',t:'Sport',d:'New York Jets, Girondins de Bordeaux'}];
+$('pas').innerHTML=PA.map(x=>`<div data-hover><canvas data-i="${x.i}" aria-hidden="true"></canvas><span><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></div>`).join('');
+document.querySelectorAll('#tools canvas,#pas canvas').forEach(c=>FX.icon(c,c.dataset.i));
+
+/* abysses */
+FX.abyss($('abyss'),{target:$('contact')});
+
+/* apparitions */
+document.querySelectorAll('.rv').forEach(el=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){el.classList.add('in');el.querySelectorAll('.scr').forEach(FX.scramble);o.disconnect()}},{threshold:.15}).observe(el));
+
+/* jauge de profondeur en bande défilante */
+const tape=$('tape'),PX=.6;let th='';for(let m=0;m<=2200;m+=10){const y=m*PX;th+=`<i class="${m%100?'':'l'}" style="top:${y}px"></i>`+(m%100?'':`<span style="top:${y}px">${m}</span>`)}tape.innerHTML=th;tape.style.height=2200*PX+'px';
+const secs=[...document.querySelectorAll('[data-depth]')],top=$('top');
+const c0=[8,17,29],c1=[3,6,11];
+function onScroll(){
+  const y=scrollY,vh=innerHeight*.45;let i=0;secs.forEach((s,k)=>{if(s.offsetTop<=y+vh)i=k});
+  const a=secs[i],b=secs[i+1],d0=+a.dataset.depth,f=b?Math.min(1,Math.max(0,(y+vh-a.offsetTop)/(b.offsetTop-a.offsetTop))):0,d=b?d0+(+b.dataset.depth-d0)*f:d0;
+  $('dval').textContent=(d>0?'−':'')+Math.round(d).toLocaleString('fr-FR')+' m';
+  tape.style.transform=`translateY(${120-d*PX}px)`;
+  const k=Math.min(1,y/(document.body.scrollHeight-innerHeight||1));document.documentElement.style.setProperty('--bg',`rgb(${c0.map((v,j)=>Math.round(v+(c1[j]-v)*k)).join(',')})`);
+  top.classList.toggle('solid',y>innerHeight*.7);
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
