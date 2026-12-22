@@ -54,7 +54,7 @@ a.live:hover{border-color:var(--red)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
 .mark{flex:none;text-decoration:none;font-weight:500;white-space:nowrap;letter-spacing:.01em}
 .mark.home{display:flex;align-items:center;gap:10px;height:44px;color:var(--foam);transition:color .2s}
-.mark.home canvas{display:block;width:40px;height:40px;filter:drop-shadow(0 0 8px rgba(200,242,90,.3))}
+.mark.home canvas{display:block;width:40px;height:40px;filter:drop-shadow(0 0 6px rgba(230,238,243,.12))}
 .mark.home .ndl{transform-origin:20px 20px;animation:sway 6s ease-in-out infinite}
 .mark.home:hover .ndl{animation:spin .9s cubic-bezier(.3,1.4,.5,1)}
 .mark.home .lbl{font:500 13px var(--mono);letter-spacing:.12em;color:var(--mist);transition:color .2s}

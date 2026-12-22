@@ -338,20 +338,23 @@ function dither(img,cv,o={}){const px=o.px||3,pal=o.pal;const W=Math.floor((o.w|
   tx.putImageData(d,0,0);cv.width=W*px;cv.height=H*px;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(t,0,0,W*px,H*px)}
 
 /* ---------- cube voxel du logo ---------- */
-function cube(cv,href){const x=cv.getContext('2d'),F=[[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]];let a=.6,boost=0,last=0;
-  const vox=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++)if(!(i===1&&k===1&&j===2))vox.push([i-1,j-1,k-1]);
-  const cols={4:'#d6ff6b',2:'#93bd45',0:'#6c8f30',3:'#93bd45',1:'#6c8f30',5:'#3a5020'};
-  function draw(){const c=Math.cos(a),sn=Math.sin(a),tl=.72,ct=Math.cos(tl),st=Math.sin(tl),S=12.5,cx=40,cy=40;
-    const Pp=(X,Y,Z)=>{const x1=X*c-Z*sn,z1=X*sn+Z*c;return[cx+x1*S,cy-(Y*ct-z1*st)*S,Y*st+z1*ct]};const L=[];
-    for(const[i,j,k]of vox)F.forEach((n,f)=>{if(vox.some(q=>q[0]===i+n[0]&&q[1]===j+n[1]&&q[2]===k+n[2]))return;const nz=n[1]*st+(n[0]*sn+n[2]*c)*ct;if(nz<=0)return;
-      const o=[i+n[0]*.5,j+n[1]*.5,k+n[2]*.5],u=n[1]?[1,0,0]:(n[0]?[0,1,0]:[1,0,0]),w=n[1]?[0,0,1]:(n[0]?[0,0,1]:[0,1,0]);
-      const pts=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([p,q])=>Pp(o[0]+u[0]*p+w[0]*q,o[1]+u[1]*p+w[1]*q,o[2]+u[2]*p+w[2]*q));L.push({pts,d:pts.reduce((s,p)=>s+p[2],0),f})});
-    L.sort((p,q)=>p.d-q.d);x.clearRect(0,0,80,80);x.lineWidth=1;x.strokeStyle='rgba(4,8,14,.55)';
-    for(const{pts,f}of L){x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle=cols[f];x.fill();x.stroke()}}
-  function loop(t){const dt=Math.min(.05,(t-(last||t))/1000);last=t;boost*=.94;a+=dt*(.5+boost);draw();if(!RM)requestAnimationFrame(loop)}
+/* Logo : canard-dériveur en filaire (plan technique) */
+function duckGeo(){const add=(p,q)=>p.map((v,i)=>v+q[i]),mul=(p,k)=>p.map(v=>v*k);const AX=[[1,0,0],[0,1,0],[0,0,1]];
+  const box=(c,hw,k)=>{const F=[];const [X,Y,Z]=AX,[hx,hy,hz]=hw;[[X,hx,Y,hy,Z,hz],[Y,hy,X,hx,Z,hz],[Z,hz,X,hx,Y,hy]].forEach(([n,hn,u,hu,v,hv])=>[1,-1].forEach(sg=>{const ctr=add(c,mul(n,hn*sg));F.push({k,n:mul(n,sg),p:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>add(ctr,add(mul(u,hu*i),mul(v,hv*j))))})}));return F};
+  return [].concat(box([0,.9,0],[1.6,.8,1],'y'),box([-1.55,1.55,0],[.42,.42,.55],'y'),box([1,2.35,0],[.72,.68,.68],'y'),box([1.95,2.15,0],[.36,.16,.42],'a'),
+    box([1.32,2.58,.7],[.11,.13,.03],'e'),box([1.32,2.58,-.7],[.11,.13,.03],'e'),box([-.5,2.35,0],[.06,.75,.06],'y'),box([-.5,3.2,0],[.15,.15,.15],'a'))}
+function duckDraw(x,W,H,yaw,o){o=o||{};const G=duckGeo(),s=W*(o.S||.085),cx=W/2,cy=H*(o.cy||.6),bob=o.bob||0,roll=o.roll||0,tilt=-.3;
+  const rz=p=>[p[0]*Math.cos(roll)-p[1]*Math.sin(roll),p[0]*Math.sin(roll)+p[1]*Math.cos(roll),p[2]],ry=p=>[p[0]*Math.cos(yaw)+p[2]*Math.sin(yaw),p[1],-p[0]*Math.sin(yaw)+p[2]*Math.cos(yaw)],rx=p=>[p[0],p[1]*Math.cos(tilt)-p[2]*Math.sin(tilt),p[1]*Math.sin(tilt)+p[2]*Math.cos(tilt)];
+  const view=p=>rx(ry(rz([p[0],p[1]-1.6+bob,p[2]])));const L=[];
+  for(const f of G){const n=view(f.n);if(n[2]<=0)continue;const P=f.p.map(view);L.push({d:P.reduce((a,p)=>a+p[2],0)/4,P,k:f.k})}
+  L.sort((a,b)=>a.d-b.d);const lw=o.lw||Math.max(.8,s*.045);
+  x.lineJoin='round';for(const it of L){x.beginPath();it.P.forEach((p,i)=>{const X=cx+p[0]*s,Y=cy-p[1]*s;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.fillStyle='#04080e';x.fill();x.strokeStyle=it.k==='a'?'#c8f25a':it.k==='e'?'#8ea6bf':'#e6eef3';x.lineWidth=lw;x.stroke()}}
+function cube(cv,href){const x=cv.getContext('2d');let yaw=-.75,boost=0,last=0,T=0;
+  function draw(){x.clearRect(0,0,cv.width,cv.height);duckDraw(x,cv.width,cv.height,yaw,{S:.175,cy:.64,bob:.1*Math.sin(T*1.6),roll:.06*Math.sin(T*1.3),lw:cv.width/46})}
+  function loop(t){const dt=Math.min(.05,(t-(last||t))/1000);last=t;T+=dt;boost*=.94;yaw+=dt*(.45+boost);draw();if(!RM)requestAnimationFrame(loop)}
   draw();if(!RM)requestAnimationFrame(loop);
   cv.parentElement.addEventListener('click',e=>{e.preventDefault();boost=22;if(href)setTimeout(()=>location.href=href,RM?0:420);else scrollTo({top:0,behavior:RM?'auto':'smooth'})});
 }
 
-window.FX={cube,noise,fbm,field,voxel,mini,atlas,topo,abyss,icon,glow,scramble,dither,register,fit,C,RM};
+window.FX={cube,duckDraw,noise,fbm,field,voxel,mini,atlas,topo,abyss,icon,glow,scramble,dither,register,fit,C,RM};
 })();
